@@ -2,7 +2,7 @@ atari:
   env_wrapper:
     - stable_baselines3.common.atari_wrappers.AtariWrapper
   frame_stack: 4
-  policy: 'CnnPolicy'
+  policy: "CnnPolicy"
   n_envs: 8
   n_steps: 128
   n_epochs: 4
@@ -17,7 +17,7 @@ atari:
 Pendulum-v1:
   n_envs: 4
   n_timesteps: !!float 1e5
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 1024
   gae_lambda: 0.95
   gamma: 0.9
@@ -32,7 +32,7 @@ Pendulum-v1:
 CartPole-v1:
   n_envs: 8
   n_timesteps: !!float 1e5
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 32
   batch_size: 256
   gae_lambda: 0.8
@@ -46,7 +46,7 @@ MountainCar-v0:
   normalize: true
   n_envs: 16
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 16
   gae_lambda: 0.98
   gamma: 0.99
@@ -58,7 +58,7 @@ MountainCarContinuous-v0:
   normalize: true
   n_envs: 1
   n_timesteps: !!float 20000
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   batch_size: 256
   n_steps: 8
   gamma: 0.9999
@@ -76,7 +76,7 @@ Acrobot-v1:
   normalize: true
   n_envs: 16
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 256
   gae_lambda: 0.94
   gamma: 0.99
@@ -87,7 +87,7 @@ BipedalWalker-v3:
   normalize: true
   n_envs: 32
   n_timesteps: !!float 5e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -101,7 +101,7 @@ BipedalWalkerHardcore-v3:
   normalize: true
   n_envs: 16
   n_timesteps: !!float 10e7
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -114,7 +114,7 @@ BipedalWalkerHardcore-v3:
 LunarLander-v3:
   n_envs: 16
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 1024
   batch_size: 64
   gae_lambda: 0.98
@@ -125,7 +125,7 @@ LunarLander-v3:
 LunarLanderContinuous-v3:
   n_envs: 16
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 1024
   batch_size: 64
   gae_lambda: 0.98
@@ -138,7 +138,7 @@ HalfCheetahBulletEnv-v0: &pybullet-defaults
   normalize: true
   n_envs: 16
   n_timesteps: !!float 2e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   batch_size: 128
   n_steps: 512
   gamma: 0.99
@@ -152,20 +152,20 @@ HalfCheetahBulletEnv-v0: &pybullet-defaults
   use_sde: True
   clip_range: 0.4
   policy_kwargs: "dict(log_std_init=-2,
-                       ortho_init=False,
-                       activation_fn=nn.ReLU,
-                       net_arch=dict(pi=[256, 256], vf=[256, 256])
-                       )"
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 # Tuned
 AntBulletEnv-v0:
   <<: *pybullet-defaults
   learning_rate: !!float 3e-5
   policy_kwargs: "dict(log_std_init=-1,
-                       ortho_init=False,
-                       activation_fn=nn.ReLU,
-                       net_arch=dict(pi=[256, 256], vf=[256, 256])
-                       )"
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 # Tuned
 Walker2DBulletEnv-v0:
@@ -173,10 +173,10 @@ Walker2DBulletEnv-v0:
   learning_rate: !!float 3e-5
   clip_range: lin_0.4
   policy_kwargs: "dict(log_std_init=-2,
-                       ortho_init=False,
-                       activation_fn=nn.ReLU,
-                       net_arch=dict(pi=[256, 256], vf=[256, 256])
-                       )"
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 # Tuned
 HopperBulletEnv-v0:
@@ -184,17 +184,17 @@ HopperBulletEnv-v0:
   learning_rate: !!float 3e-5
   clip_range: lin_0.4
   policy_kwargs: "dict(log_std_init=-2,
-                       ortho_init=False,
-                       activation_fn=nn.ReLU,
-                       net_arch=dict(pi=[256, 256], vf=[256, 256])
-                       )"
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 # Tuned
 ReacherBulletEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   batch_size: 64
   n_steps: 512
   gamma: 0.99
@@ -208,16 +208,16 @@ ReacherBulletEnv-v0:
   use_sde: True
   clip_range: lin_0.4
   policy_kwargs: "dict(log_std_init=-2.7,
-                       ortho_init=False,
-                       activation_fn=nn.ReLU,
-                       net_arch=dict(pi=[256, 256], vf=[256, 256])
-                       )"
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 MinitaurBulletEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 2e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -231,7 +231,7 @@ MinitaurBulletDuckEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 2e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -246,7 +246,7 @@ HumanoidBulletEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 1e7
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -260,7 +260,7 @@ InvertedDoublePendulumBulletEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 2e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -274,7 +274,7 @@ InvertedPendulumSwingupBulletEnv-v0:
   normalize: true
   n_envs: 8
   n_timesteps: !!float 2e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 2048
   batch_size: 64
   gae_lambda: 0.95
@@ -284,14 +284,13 @@ InvertedPendulumSwingupBulletEnv-v0:
   learning_rate: 2.5e-4
   clip_range: 0.2
 
-
 # Following https://github.com/lcswillems/rl-starter-files
 MiniGrid-Empty-Random-5x5-v0: &minigrid-defaults
   env_wrapper: minigrid.wrappers.FlatObsWrapper # See GH/1320#issuecomment-1421108191
   normalize: true
   n_envs: 8 # number of environment copies running in parallel
   n_timesteps: !!float 1e5
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_steps: 128 # batch size is n_steps * n_env
   batch_size: 64 # Number of training minibatches per update
   gae_lambda: 0.95 #  Factor for trade-off of bias vs variance for Generalized Advantage Estimator
@@ -346,7 +345,6 @@ MiniGrid-ObstructedMaze-2Dlh-v0:
   <<: *minigrid-defaults
   n_timesteps: !!float 1e7 # Unsolved
 
-
 CarRacing-v3:
   env_wrapper:
     - rl_zoo3.wrappers.FrameSkip:
@@ -359,7 +357,7 @@ CarRacing-v3:
   normalize: "{'norm_obs': False, 'norm_reward': True}"
   n_envs: 8
   n_timesteps: !!float 4e6
-  policy: 'CnnPolicy'
+  policy: "CnnPolicy"
   batch_size: 128
   n_steps: 512
   gamma: 0.99
@@ -373,11 +371,10 @@ CarRacing-v3:
   use_sde: True
   clip_range: 0.2
   policy_kwargs: "dict(log_std_init=-2,
-                       ortho_init=False,
-                       activation_fn=nn.GELU,
-                       net_arch=dict(pi=[256], vf=[256]),
-                       )"
-
+    ortho_init=False,
+    activation_fn=nn.GELU,
+    net_arch=dict(pi=[256], vf=[256]),
+    )"
 
 # === Mujoco Envs ===
 # HalfCheetah-v4: &mujoco-defaults
@@ -388,7 +385,7 @@ CarRacing-v3:
 Ant-v4: &mujoco-defaults
   normalize: true
   n_timesteps: !!float 1e6
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
 
 # Hopper-v4:
 #   <<: *mujoco-defaults
@@ -416,7 +413,7 @@ Swimmer-v4:
 HalfCheetah-v4:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 64
   n_steps: 512
@@ -429,11 +426,11 @@ HalfCheetah-v4:
   max_grad_norm: 0.8
   vf_coef: 0.58096
   policy_kwargs: "dict(
-                    log_std_init=-2,
-                    ortho_init=False,
-                    activation_fn=nn.ReLU,
-                    net_arch=dict(pi=[256, 256], vf=[256, 256])
-                  )"
+    log_std_init=-2,
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 # Ant-v4:
 #   normalize: true
@@ -454,7 +451,7 @@ HalfCheetah-v4:
 Hopper-v4:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 32
   n_steps: 512
@@ -467,16 +464,16 @@ Hopper-v4:
   max_grad_norm: 0.7
   vf_coef: 0.835671
   policy_kwargs: "dict(
-                    log_std_init=-2,
-                    ortho_init=False,
-                    activation_fn=nn.ReLU,
-                    net_arch=dict(pi=[256, 256], vf=[256, 256])
-                  )"
+    log_std_init=-2,
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 HumanoidStandup-v2:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e7
   batch_size: 32
   n_steps: 512
@@ -489,16 +486,16 @@ HumanoidStandup-v2:
   max_grad_norm: 0.7
   vf_coef: 0.430793
   policy_kwargs: "dict(
-                    log_std_init=-2,
-                    ortho_init=False,
-                    activation_fn=nn.ReLU,
-                    net_arch=dict(pi=[256, 256], vf=[256, 256])
-                  )"
+    log_std_init=-2,
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 Humanoid-v4:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e7
   batch_size: 256
   n_steps: 512
@@ -511,16 +508,16 @@ Humanoid-v4:
   max_grad_norm: 2
   vf_coef: 0.431892
   policy_kwargs: "dict(
-                    log_std_init=-2,
-                    ortho_init=False,
-                    activation_fn=nn.ReLU,
-                    net_arch=dict(pi=[256, 256], vf=[256, 256])
-                  )"
+    log_std_init=-2,
+    ortho_init=False,
+    activation_fn=nn.ReLU,
+    net_arch=dict(pi=[256, 256], vf=[256, 256])
+    )"
 
 InvertedDoublePendulum-v2:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 512
   n_steps: 128
@@ -536,7 +533,7 @@ InvertedDoublePendulum-v2:
 InvertedPendulum-v2:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 64
   n_steps: 32
@@ -552,7 +549,7 @@ InvertedPendulum-v2:
 Reacher-v2:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 32
   n_steps: 512
@@ -568,7 +565,7 @@ Reacher-v2:
 Walker2d-v4:
   normalize: true
   n_envs: 1
-  policy: 'MlpPolicy'
+  policy: "MlpPolicy"
   n_timesteps: !!float 1e6
   batch_size: 32
   n_steps: 512
@@ -580,3 +577,8 @@ Walker2d-v4:
   gae_lambda: 0.95
   max_grad_norm: 1
   vf_coef: 0.871923
+
+vertebrate_env/VertebrateEnv-v0:
+  n_envs: 2
+  policy: "MultiInputPolicy"
+  n_timesteps: !!float 1e6
